@@ -6,13 +6,7 @@ A modern, responsive dashboard built with Next.js, React, and Tailwind CSS. This
 
 ## 📺 Live Demo
 
-[Vercel Deployment URL](https://your-vercel-demo-url.vercel.app)
-
-## 📂 GitHub Repository
-
-[GitHub Repository Link](https://github.com/your-username/news-dashboard)
-
----
+[Vercel Deployment URL](https://next-gen-task-red.vercel.app/)
 
 ## 🚀 Features
 
@@ -43,10 +37,6 @@ A modern, responsive dashboard built with Next.js, React, and Tailwind CSS. This
 ## ⚙️ Setup Instructions
 
 1. **Clone the repository:**
-   ```sh
-   git clone https://github.com/your-username/news-dashboard.git
-   cd news-dashboard
-   ```
 2. **Install dependencies:**
    ```sh
    npm install
@@ -70,21 +60,6 @@ NEXT_PUBLIC_APP_URL=http://localhost:3000
    pnpm dev
    ```
 5. **Open** [http://localhost:3000](http://localhost:3000) in your browser.
-
----
-
-## 🔑 API Keys Documentation
-
-This project requires API keys for the following services:
-
-- **NewsAPI** ([newsapi.org](https://newsapi.org))
-  - `NEXT_PUBLIC_NEWS_API_KEY`
-- **OpenWeatherMap** ([openweathermap.org](https://openweathermap.org/api))
-  - `NEXT_PUBLIC_WEATHER_API_KEY`
-- **Unsplash** ([unsplash.com/developers](https://unsplash.com/developers))
-  - `NEXT_PUBLIC_UNSPLASH_API_KEY`
-
-Add your keys to `.env.local` as shown above.
 
 ---
 
@@ -112,25 +87,7 @@ Add your keys to `.env.local` as shown above.
 - Improved error messages and offline support
 - Enhanced accessibility and keyboard navigation
 
----
-
-## 🎥 Feature Walkthrough Video
-
-- [Feature Walkthrough Video Link](https://your-video-link.com)
-- Covers: dashboard overview, responsiveness, API data loading, error handling, search/filtering, theme switching, and user interactions
-
----
-
-## 📧 Submission
-
-**Email Subject:**
-
-```
-Frontend Developer Assessment - News Dashboard - [Your Name]
-```
-
 Include:
 - GitHub repository link
 - Live demo URL
 - This README
-- Feature walkthrough video link
