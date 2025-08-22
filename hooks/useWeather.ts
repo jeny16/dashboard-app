@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import axios from "axios"
 
 export interface WeatherData {
   location: {
@@ -130,13 +131,13 @@ export function useWeather(): UseWeatherReturn {
 
       if (API_KEY) {
         const [currentResponse, forecastResponse] = await Promise.all([
-          fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric`),
-          fetch(`https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric`),
+          axios.get(`https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric`),
+          axios.get(`https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric`),
         ])
 
-        if (currentResponse.ok && forecastResponse.ok) {
-          const currentData = await currentResponse.json()
-          const forecastData = await forecastResponse.json()
+        if (currentResponse.status === 200 && forecastResponse.status === 200) {
+          const currentData = currentResponse.data
+          const forecastData = forecastResponse.data
 
           const weatherData: WeatherData = {
             location: {
@@ -199,12 +200,12 @@ export function useWeather(): UseWeatherReturn {
       const API_KEY = process.env.NEXT_PUBLIC_WEATHER_API_KEY
 
       if (API_KEY) {
-        const response = await fetch(
+        const response = await axios.get(
           `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric`,
         )
 
-        if (response.ok) {
-          const data = await response.json()
+        if (response.status === 200) {
+          const data = response.data
           await fetchWeatherByCoords(data.coord.lat, data.coord.lon)
           return
         }

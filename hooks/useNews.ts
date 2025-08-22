@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import axios from "axios"
 
 export interface NewsArticle {
   id: string
@@ -91,10 +92,10 @@ export function useNews(): UseNewsReturn {
 
     try {
       // Try JSONPlaceholder first (no API key required)
-      const response = await fetch("https://jsonplaceholder.typicode.com/posts?_limit=10")
+      const response = await axios.get("https://jsonplaceholder.typicode.com/posts?_limit=10")
 
-      if (response.ok) {
-        const posts = await response.json()
+      if (response.status === 200) {
+        const posts = response.data
         const transformedArticles: NewsArticle[] = posts.map((post: any, index: number) => ({
           id: post.id.toString(),
           title: post.title.charAt(0).toUpperCase() + post.title.slice(1),

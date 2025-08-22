@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import axios from "axios"
 
 export interface Country {
   name: {
@@ -161,12 +162,12 @@ export function useCountries(): UseCountriesReturn {
     setError(null)
 
     try {
-      const response = await fetch(
+      const response = await axios.get(
         "https://restcountries.com/v3.1/all?fields=name,cca2,cca3,capital,region,subregion,population,area,languages,currencies,flags,coatOfArms,timezones,continents,borders,landlocked,independent",
       )
 
-      if (response.ok) {
-        const data: Country[] = await response.json()
+      if (response.status === 200) {
+        const data: Country[] = response.data
         const sortedCountries = data.sort((a, b) => a.name.common.localeCompare(b.name.common))
         setAllCountries(sortedCountries)
         setCountries(sortedCountries.slice(0, 50)) // Show first 50 countries initially

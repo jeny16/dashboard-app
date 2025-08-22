@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import axios from "axios"
 
 export interface CryptoCurrency {
   id: string
@@ -185,12 +186,12 @@ export function useCrypto(): UseCryptoReturn {
 
     try {
       // Try CoinGecko API (free tier available)
-      const response = await fetch(
+      const response = await axios.get(
         "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=50&page=1&sparkline=true&price_change_percentage=24h",
       )
 
-      if (response.ok) {
-        const data: CryptoCurrency[] = await response.json()
+      if (response.status === 200) {
+        const data: CryptoCurrency[] = response.data
         setAllCryptos(data)
         setCryptos(data.slice(0, 20)) // Show top 20 initially
       } else {

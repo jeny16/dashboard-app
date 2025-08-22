@@ -57,9 +57,10 @@ A modern, responsive dashboard built with Next.js, React, and Tailwind CSS. This
    Create a `.env.local` file in the root directory:
    ```env
    NEXT_PUBLIC_NEWS_API_KEY=your_news_api_key
-   NEXT_PUBLIC_WEATHER_API_KEY=your_weather_api_key
-   NEXT_PUBLIC_UNSPLASH_API_KEY=your_unsplash_key
-   NEXT_PUBLIC_APP_URL=http://localhost:3000
+NEXT_PUBLIC_WEATHER_API_KEY=1d4cca9c12b5462a56b4c4302a0b07b1
+NEXT_PUBLIC_UNSPLASH_API_KEY=your_unsplash_key
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+
    ```
    See the section below for API key details.
 4. **Run the development server:**
