@@ -6,7 +6,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "Dashboard Hub - Your Data Command Center",
+  title: "Next Gen Task",
   description: "Multi-widget dashboard with news, weather, country info, and cryptocurrency tracking",
 }
 

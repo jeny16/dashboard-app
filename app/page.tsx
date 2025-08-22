@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Moon, Sun, Menu, TrendingUp, Settings } from "lucide-react"
+import { Moon, Sun, Menu, Settings } from "lucide-react"
 import { useTheme } from "next-themes"
 import { NewsWidget } from "@/components/widgets/NewsWidget"
 import { WeatherWidget } from "@/components/widgets/WeatherWidget"

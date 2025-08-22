@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Badge } from "@/components/ui/badge"
-import { ArrowLeft, TrendingUp, Key, Bell, Palette, Database, Save, Eye, EyeOff } from "lucide-react"
+import { ArrowLeft, Key, Bell, Palette, Database, Save, Eye, EyeOff } from "lucide-react"
 import { useTheme } from "next-themes"
 import Link from "next/link"
 
@@ -56,8 +56,7 @@ export default function SettingsPage() {
               </Button>
             </Link>
             <a className="mr-6 flex items-center space-x-2" href="/">
-              <TrendingUp className="h-6 w-6 text-primary" />
-              <span className="hidden font-bold sm:inline-block">Dashboard Hub</span>
+              <span className="hidden font-bold sm:inline-block">Next Gen Task</span>
             </a>
           </div>
 
